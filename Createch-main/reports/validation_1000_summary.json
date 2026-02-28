@@ -1,0 +1,8 @@
+{
+  "method": "surrogate_fast_validation",
+  "total_cases": 1000,
+  "verified_cases": 1000,
+  "verified_rate_pct": 100.0,
+  "avg_ideal_cycle_days": 13.852,
+  "avg_ideal_cost_inr": 3403978.21
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrecastIQ Decision Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body class="dashboard-body">
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+          </path>
+        </svg>
+        <span>PrecastIQ</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+            </path>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/" class="nav-link exit-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+          </svg>
+          Exit App
+        </a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Decision Dashboard</h1>
+          <p>Real-time machine learning optimization for precast cycle efficiency</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="pdfBtn" class="topbar-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Export Report
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel flex-panel">
+
+          <div class="detail-card">
+            <h3>Mix Design Parameters</h3>
+            <div class="form-grid">
+              <label>Cement <span>(kg/m³)</span><input id="cement" type="number" value="380" /></label>
+              <label>Slag <span>(kg/m³)</span><input id="slag" type="number" value="50" /></label>
+              <label>Fly Ash <span>(kg/m³)</span><input id="flyash" type="number" value="20" /></label>
+              <label id="water-label">Water <span>(kg/m³)</span>
+                <input id="water" type="number" value="165" />
+                <div id="wcRuleWarning" class="wc-warning hidden">⚠️ W/C Ratio: <span id="wcVal"></span>. Recommended <
+                    0.50.</div>
+              </label>
+              <label>Superplasticizer <span>(kg/m³)</span><input id="sp" type="number" value="6.5" step="0.1" /></label>
+              <label>Coarse Agg <span>(kg/m³)</span><input id="coarse" type="number" value="950" /></label>
+              <label>Fine Agg <span>(kg/m³)</span><input id="fine" type="number" value="780" /></label>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3>Production Target & Location</h3>
+            <div class="form-grid">
+              <label>Project Type
+                <select id="projectType">
+                  <option value="building">Building</option>
+                  <option value="infrastructure">Infrastructure</option>
+                </select>
+              </label>
+              <label>Element Type
+                <select id="elementType">
+                  <option value="slab">Slab</option>
+                  <option value="wall_panel">Wall Panel</option>
+                  <option value="beam">Beam</option>
+                  <option value="column">Column</option>
+                  <option value="girder">Girder</option>
+                  <option value="tunnel_segment">Tunnel Segment</option>
+                  <option value="paver">Paver</option>
+                </select>
+              </label>
+              <label>Target Strength <span>(MPa)</span><input id="target" type="number" value="15" /></label>
+              <label>Mould Count<input id="moulds" type="number" value="50" /></label>
+            </div>
+
+            <div class="form-grid mt-16">
+              <label>Select Place (Geo-Location)
+                <input id="placeInput" list="indiaPlaces" type="text" value="Chennai" />
+                <datalist id="indiaPlaces"></datalist>
+              </label>
+              <label>State Filter
+                <select id="stateSelect"></select>
+              </label>
+              <label>District/City Preset
+                <select id="districtSelect"></select>
+              </label>
+              <label>Recent Places
+                <select id="recentPlaces">
+                  <option value="">No recent places</option>
+                </select>
+              </label>
+
+              <div class="map-actions grid-span-full">
+                <button id="mapPickBtn" class="ghost-btn map-btn" type="button">Point location on map</button>
+              </div>
+
+              <div id="mapPanel" class="map-panel hidden grid-span-full">
+                <div class="map-panel-head">
+                  <strong>Select Region visually</strong>
+                  <span id="mapLoadStatus" style="font-size: 11px; color: #38bdf8;"></span>
+                  <button id="mapCloseBtn" class="ghost-btn btn-small" type="button">Close</button>
+                </div>
+                <div id="leafletMap" style="height: 380px; border-radius: 12px; z-index: 1;"></div>
+                <div id="stateMapGrid" class="state-map-grid" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3>Environmental & Process Baseline</h3>
+            <div class="form-grid">
+              <label>Climate Profile
+                <select id="region">
+                  <option value="composite">Composite</option>
+                  <option value="coastal">Coastal</option>
+                  <option value="hot_dry">Hot Dry</option>
+                  <option value="hot_humid">Hot Humid</option>
+                  <option value="temperate">Temperate</option>
+                  <option value="cold">Cold</option>
+                </select>
+              </label>
+              <label>Ambient Temp <span>(C)</span><input id="ambient" type="number" value="32" /></label>
+              <label>Humidity <span>(%)</span><input id="humidity" type="number" value="70" /></label>
+              <label>Rainfall <span>(mm/d)</span><input id="rainfall" type="number" value="2" /></label>
+
+              <label>Current Curing Temp <span>(C)</span><input id="currentTemp" type="number" value="25" /></label>
+              <label>Current Curing Method
+                <select id="currentMethod">
+                  <option value="0">Cold</option>
+                  <option value="1" selected>Ambient</option>
+                  <option value="2">Hot</option>
+                  <option value="3">Steam</option>
+                </select>
+              </label>
+              <label>Current Automation
+                <select id="currentAuto">
+                  <option value="0">Low</option>
+                  <option value="1">Basic</option>
+                  <option value="2">Semi</option>
+                  <option value="3" selected>High</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions main-actions">
+            <button id="runBtn" class="cta main-cta">
+              <svg fill="none" class="btn-icon" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z">
+                </path>
+              </svg>
+              Optimize AI Strategy
+            </button>
+            <button id="liveBtn" class="ghost-btn">Fetch Live Weather Core</button>
+            <button id="manualRunBtn" class="ghost-btn">Manual Override</button>
+          </div>
+        </section>
+
+        <section class="panel report-panel" id="reportRoot">
+          <h2>Intelligence Report</h2>
+          <div id="status" class="status info-status">Submit parameters to generate AI recommendation.</div>
+          <div id="idealCard"></div>
+          <div id="comparison"></div>
+          <div id="chartCards"></div>
+          <div id="tips"></div>
+          <div id="topTable"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Dashboard Logic -->
+  <script src="/static/dashboard.js"></script>
+</body>
+
+</html>

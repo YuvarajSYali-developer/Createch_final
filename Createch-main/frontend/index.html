@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrecastIQ | Cycle-Time Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+</head>
+
+<body class="landing-body">
+  <canvas id="three-canvas"></canvas>
+  <main class="landing-wrap">
+    <section class="hero-card" data-tilt>
+      <p class="badge">CreaTech Precast AI</p>
+      <h1>AI-Powered Cycle Time Optimization</h1>
+      <p class="lead">
+        Optimize de-moulding and reset strategy using strength prediction, climate-aware constraints,
+        cost impacts, and personalized consultation.
+      </p>
+      <div class="hero-grid">
+        <div class="kpi"><strong>Faster decisions</strong><span>Scenario simulation across curing + climate
+            options</span></div>
+        <div class="kpi"><strong>Realistic outputs</strong><span>Element-wise demould floor and risk penalties</span>
+        </div>
+        <div class="kpi"><strong>Client-ready report</strong><span>Ideal vs current comparison with PDF export</span>
+        </div>
+      </div>
+      <a class="cta" href="/dashboard">Open Decision Dashboard</a>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    // Fancy Three.js Background
+    const canvas = document.getElementById('three-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0f2027, 0.002);
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Dynamic shapes resembling precast elements
+    const elements = new THREE.Group();
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+
+    // Premium tech style: Dark glass with glowing cyan edges
+    const material = new THREE.MeshPhysicalMaterial({
+      color: 0x020617,
+      metalness: 0.9,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+
+    for (let i = 0; i < 55; i++) {
+      const group = new THREE.Group();
+      const mesh = new THREE.Mesh(geometry, material);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry), edgeMaterial);
+      group.add(mesh);
+      group.add(edges);
+
+      group.position.set(
+        (Math.random() - 0.5) * 45,
+        (Math.random() - 0.5) * 45,
+        (Math.random() - 0.5) * 45
+      );
+      group.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+
+      const s = Math.random() * 2 + 0.5;
+      group.scale.set(s, s * (Math.random() * 3), s);
+
+      elements.add(group);
+    }
+    scene.add(elements);
+
+    // Studio Lighting setup
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0x40c4ff, 2.5);
+    dirLight.position.set(15, 25, 10);
+    scene.add(dirLight);
+
+    const pointLight = new THREE.PointLight(0xa855f7, 3, 60);
+    pointLight.position.set(-15, -15, -15);
+    scene.add(pointLight);
+
+    const bottomLight = new THREE.PointLight(0x0284c7, 4, 80);
+    bottomLight.position.set(0, -30, 0);
+    scene.add(bottomLight);
+
+    camera.position.z = 15;
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = clock.getElapsedTime();
+
+      elements.rotation.y = time * 0.05;
+      elements.rotation.x = Math.sin(time * 0.05) * 0.2;
+
+      elements.children.forEach((child, i) => {
+        child.rotation.y += 0.01 + (i % 5) * 0.001;
+        child.rotation.x += 0.005;
+      });
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Mouse Interaction
+    let mouseX = 0;
+    let mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      gsap.to(elements.rotation, {
+        x: mouseY * 0.5,
+        y: mouseX * 0.5,
+        duration: 2,
+        ease: "power2.out"
+      });
+    });
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+
+</html>

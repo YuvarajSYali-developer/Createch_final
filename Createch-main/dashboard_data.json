@@ -1,0 +1,173 @@
+{
+  "model_metrics": {
+    "r2": 0.9296524155686366,
+    "rmse": 4.257609904752268,
+    "mae": 2.8203009136525354,
+    "n_samples": 1030,
+    "best_cv_r2": 0.931829673925274
+  },
+  "shap_importance": [
+    {
+      "feature": "age",
+      "importance": 4.290613174438477
+    },
+    {
+      "feature": "binder_content",
+      "importance": 3.5048635005950928
+    },
+    {
+      "feature": "wc_ratio",
+      "importance": 2.7018990516662598
+    },
+    {
+      "feature": "water",
+      "importance": 2.193859577178955
+    },
+    {
+      "feature": "log_age",
+      "importance": 2.1678524017333984
+    },
+    {
+      "feature": "agg_binder_ratio",
+      "importance": 1.9426558017730713
+    },
+    {
+      "feature": "maturity_index",
+      "importance": 1.562425971031189
+    },
+    {
+      "feature": "cement",
+      "importance": 0.9200952649116516
+    },
+    {
+      "feature": "blast_furnace_slag",
+      "importance": 0.8386377692222595
+    },
+    {
+      "feature": "sp_effectiveness",
+      "importance": 0.5097504258155823
+    },
+    {
+      "feature": "superplasticizer",
+      "importance": 0.48768383264541626
+    },
+    {
+      "feature": "fly_ash",
+      "importance": 0.47266003489494324
+    },
+    {
+      "feature": "fine_aggregate",
+      "importance": 0.3917209208011627
+    },
+    {
+      "feature": "scm_ratio",
+      "importance": 0.36671754717826843
+    },
+    {
+      "feature": "coarse_aggregate",
+      "importance": 0.3423466980457306
+    },
+    {
+      "feature": "paste_volume",
+      "importance": 0.2694251835346222
+    },
+    {
+      "feature": "curing_temp",
+      "importance": 0.26738473773002625
+    },
+    {
+      "feature": "curing_method",
+      "importance": 0.06772980839014053
+    }
+  ],
+  "cycle_time_comparison": [
+    {
+      "scenario": "Ambient (25\u00b0C)",
+      "cycle_time_days": 0.25
+    },
+    {
+      "scenario": "Hot Weather (35\u00b0C)",
+      "cycle_time_days": 0.25
+    },
+    {
+      "scenario": "Steam Curing (60\u00b0C)",
+      "cycle_time_days": 0.25
+    },
+    {
+      "scenario": "Cold Weather (15\u00b0C)",
+      "cycle_time_days": 0.25
+    }
+  ],
+  "india_zones": [
+    {
+      "Zone": "Mumbai (Coastal)",
+      "Temp (\u00b0C)": 30,
+      "1-Day Strength (MPa)": 22.6200008392334,
+      "De-mould Time (days)": 0.25
+    },
+    {
+      "Zone": "Delhi (Hot Dry)",
+      "Temp (\u00b0C)": 38,
+      "1-Day Strength (MPa)": 22.15999984741211,
+      "De-mould Time (days)": 0.25
+    },
+    {
+      "Zone": "Chennai (Hot Humid)",
+      "Temp (\u00b0C)": 34,
+      "1-Day Strength (MPa)": 22.790000915527344,
+      "De-mould Time (days)": 0.25
+    },
+    {
+      "Zone": "Bangalore (Moderate)",
+      "Temp (\u00b0C)": 24,
+      "1-Day Strength (MPa)": 24.280000686645508,
+      "De-mould Time (days)": 0.25
+    },
+    {
+      "Zone": "Shimla (Cold)",
+      "Temp (\u00b0C)": 10,
+      "1-Day Strength (MPa)": 25.079999923706055,
+      "De-mould Time (days)": 0.25
+    },
+    {
+      "Zone": "Ahmedabad (Very Hot)",
+      "Temp (\u00b0C)": 42,
+      "1-Day Strength (MPa)": 22.15999984741211,
+      "De-mould Time (days)": 0.25
+    }
+  ],
+  "cost_analysis": [
+    {
+      "Scenario": "Ambient (25\u00b0C)",
+      "Cycle Time (days)": 0.25,
+      "Mould Cost (INR)": 43750.0,
+      "Energy Cost (INR)": 0,
+      "Total Cost (INR)": 43750.0,
+      "Elements/Week": 1400.0
+    },
+    {
+      "Scenario": "Hot Weather (35\u00b0C)",
+      "Cycle Time (days)": 0.25,
+      "Mould Cost (INR)": 43750.0,
+      "Energy Cost (INR)": 10000,
+      "Total Cost (INR)": 53750.0,
+      "Elements/Week": 1400.0
+    },
+    {
+      "Scenario": "Steam Curing (60\u00b0C)",
+      "Cycle Time (days)": 0.25,
+      "Mould Cost (INR)": 43750.0,
+      "Energy Cost (INR)": 42500,
+      "Total Cost (INR)": 86250.0,
+      "Elements/Week": 1400.0
+    },
+    {
+      "Scenario": "Cold Weather (15\u00b0C)",
+      "Cycle Time (days)": 0.25,
+      "Mould Cost (INR)": 43750.0,
+      "Energy Cost (INR)": 42500,
+      "Total Cost (INR)": 86250.0,
+      "Elements/Week": 1400.0
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "case_id": 1,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 2,
+    "consultation": [
+      "Estimated savings: INR 200,228 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 3,
+    "consultation": [
+      "Estimated savings: INR 257,240 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 4,
+    "consultation": [
+      "Estimated savings: INR 281,797 per cycle at current mould count if ideal strategy is adopted."
+    ]
+  },
+  {
+    "case_id": 5,
+    "consultation": [
+      "Estimated savings: INR 274,019 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 6,
+    "consultation": [
+      "Estimated savings: INR 607,881 per cycle at current mould count if ideal strategy is adopted.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 7,
+    "consultation": [
+      "Cycle time can be reduced by 5.10 days by moving to curing method 1 and automation level 1.",
+      "Estimated savings: INR 2,853,474 per cycle at current mould count if ideal strategy is adopted.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 8,
+    "consultation": [
+      "Estimated savings: INR 1,293,818 per cycle at current mould count if ideal strategy is adopted."
+    ]
+  },
+  {
+    "case_id": 9,
+    "consultation": [
+      "Estimated savings: INR 11,389 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 10,
+    "consultation": [
+      "Estimated savings: INR 1,200,778 per cycle at current mould count if ideal strategy is adopted.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 11,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 12,
+    "consultation": [
+      "Estimated savings: INR 128,018 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 13,
+    "consultation": [
+      "Current setup is close to ideal. Keep the same strategy and monitor strength variation by shift."
+    ]
+  },
+  {
+    "case_id": 14,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 15,
+    "consultation": [
+      "Estimated savings: INR 1,393,673 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 16,
+    "consultation": [
+      "Estimated savings: INR 309,126 per cycle at current mould count if ideal strategy is adopted.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 17,
+    "consultation": [
+      "Estimated savings: INR 273,045 per cycle at current mould count if ideal strategy is adopted."
+    ]
+  },
+  {
+    "case_id": 18,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 19,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 20,
+    "consultation": [
+      "Estimated savings: INR 143,194 per cycle at current mould count if ideal strategy is adopted.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 21,
+    "consultation": [
+      "Estimated savings: INR 12,639 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 22,
+    "consultation": [
+      "Cycle time can be reduced by 0.49 days by moving to curing method 1 and automation level 1.",
+      "Estimated savings: INR 185,401 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 23,
+    "consultation": [
+      "Estimated savings: INR 120,045 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 24,
+    "consultation": [
+      "Estimated savings: INR 142,209 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 25,
+    "consultation": [
+      "Estimated savings: INR 255,471 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 26,
+    "consultation": [
+      "Estimated savings: INR 1,022,027 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 27,
+    "consultation": [
+      "Estimated savings: INR 419,938 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Infrastructure mode enabled: keep stricter early-strength QA and monitor 1-day test cubes for every batch shift."
+    ]
+  },
+  {
+    "case_id": 28,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  },
+  {
+    "case_id": 29,
+    "consultation": [
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows.",
+      "Regional advisory: prioritize humidity-controlled curing and corrosion-resistant admixture strategy validation."
+    ]
+  },
+  {
+    "case_id": 30,
+    "consultation": [
+      "Estimated savings: INR 315,494 per cycle at current mould count if ideal strategy is adopted.",
+      "Climate impact is high. Use enclosed curing bays, moisture control, or steam-assisted curing during adverse weather windows."
+    ]
+  }
+]
